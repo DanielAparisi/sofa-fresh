@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+import { reviews } from '../data/site';
+
+// Colores de avatar al estilo de Google: un color por inicial
+const avatarColors = ['#1a73e8', '#e8710a', '#188038', '#9334e6', '#d93025', '#129eaf'];
+const colorFor = (name: string) => avatarColors[name.charCodeAt(0) % avatarColors.length];
+---
+
+<section id="opiniones" class="container reviews">
+  <div class="section-head">
+    <h2 class="display h2">Lo que dicen<br />los clientes</h2>
+
+    <div class="summary">
+      <span class="summary__n">5,0</span>
+      <span class="summary__meta">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">
+          {Array.from({ length: 5 }, () => <Icon name="star" size={20} />)}
+        </span>
+        <span class="summary__count">{reviews.length} reseñas en Google</span>
+      </span>
+    </div>
+  </div>
+
+  <ul class="list">
+    {
+      reviews.map((r) => (
+        <li class="review">
+          <div class="review__head">
+            <span class="avatar" style={`background: ${colorFor(r.name)}`} aria-hidden="true">
+              {r.name.charAt(0)}
+            </span>
+            <span class="review__who">
+              <span class="review__name">{r.name}</span>
+              <span class="review__src">Reseña de Google</span>
+            </span>
+          </div>
+          <span class="stars stars--sm" role="img" aria-label="5 de 5 estrellas">
+            {Array.from({ length: 5 }, () => <Icon name="star" size={16} />)}
+          </span>
+          <p class="review__text">{r.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .reviews { padding-block: 112px; }
+
+  .section-head { margin-bottom: 48px; }
+
+  /* Resumen tipo ficha de Google Maps */
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--white);
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+  }
+
+  .summary__n {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 500;
+    color: #202124;
+  }
+
+  .summary__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .summary__count {
+    font-size: 14px;
+    color: #5f6368;
+  }
+
+  .stars {
+    display: flex;
+    gap: 1px;
+    color: #fbbc04;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  /* Tarjeta al estilo de reseña de Google Maps */
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    font-family: Roboto, Arial, system-ui, sans-serif;
+    color: #202124;
+  }
+
+  .review__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .review__who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .review__name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .review__src {
+    font-size: 12px;
+    color: #5f6368;
+  }
+
+  .review__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 700px) {
+    .reviews { padding-block: 72px; }
+    .summary { padding: 12px 16px; }
+    .summary__n { font-size: 40px; }
+  }
+</style>

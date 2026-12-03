@@ -1,0 +1,209 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import Icon from './Icon.astro';
+import WhatsApp from './WhatsApp.astro';
+import { site, wa, tel } from '../data/site';
+import cremaAntes from '../assets/img/crema-antes.webp';
+import cremaDespues from '../assets/img/crema-despues.webp';
+
+const facts = [
+  { k: 'Presupuesto', v: 'Gratis' },
+  { k: 'Secado', v: '4 – 6 horas' },
+  { k: 'Productos', v: 'Niños y mascotas' },
+  { k: 'Reseñas', v: '5 de 5 estrellas' },
+];
+---
+
+<section class="hero" id="inicio">
+<div class="container hero__in">
+  <div class="hero__meta mono">
+    <span>Limpieza de tapicería a domicilio — {site.area}</span>
+    <span>{site.hours}</span>
+  </div>
+
+  <h1 class="display hero__title">
+    Tu sofá,<br />como el <span class="mark">primer día.</span>
+  </h1>
+
+  <div class="hero__body">
+    <div class="hero__copy">
+      <div class="hero__text">
+        <p class="lead">
+          Limpiamos sofás, colchones, alfombras y tapicerías <strong>en tu casa</strong>. Quitamos manchas, suciedad
+          incrustada y olores con máquina profesional de inyección‑extracción.
+        </p>
+        <p class="sub">
+          Buen trabajo a precio justo. Nos mandas una foto por WhatsApp y te decimos el precio al momento, sin compromiso.
+        </p>
+      </div>
+
+      <div class="hero__ctas">
+        <a class="btn btn--wa" href={wa('Hola, quiero presupuesto para limpiar mi sofá')}>
+          <span>Pedir precio por WhatsApp</span>
+          <WhatsApp width={22} height={22} />
+        </a>
+        <a class="btn btn--outline" href={tel}>
+          <span>Llamar al {site.phoneDisplay}</span>
+          <Icon name="phone" />
+        </a>
+      </div>
+
+      <dl class="facts">
+        {
+          facts.map((f) => (
+            <div>
+              <dt class="mono">{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <figure class="hero__media">
+      <BeforeAfter
+        before={cremaAntes}
+        after={cremaDespues}
+        label="Sofá de piel crema"
+        ratio="4 / 3"
+        size="lg"
+        eager
+        sizes="(min-width: 1320px) 760px, (min-width: 900px) 58vw, 100vw"
+      />
+      <figcaption class="mono">
+        <span>Sofá de piel crema · trabajo real en Albacete</span>
+        <span>← Arrastra para comparar →</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<style>
+  .hero {
+    background: var(--sky);
+  }
+
+  .hero__in {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .hero__title .mark {
+    background: none;
+    padding: 0;
+    color: var(--blue);
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 28px;
+  }
+
+  .hero__title {
+    font-size: clamp(56px, 10.5vw, 164px);
+    line-height: 0.86;
+    font-stretch: 68%;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__title .mark {
+    display: inline-block;
+    margin-left: 0.18em;
+  }
+
+  .hero__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 56px;
+    margin-top: 48px;
+  }
+
+  .hero__copy {
+    flex: 1 1 340px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+
+  .lead strong { font-weight: 650; }
+
+  .sub {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .facts div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts div:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+
+  .facts dt { font-size: 12px; }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  .hero__media {
+    flex: 999 1 520px;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero__media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  @media (max-width: 900px) {
+    .hero__in { padding-top: 32px; }
+    .hero__body { margin-top: 32px; }
+    /* En móvil la foto va antes que el texto */
+    .hero__media { order: -1; flex-basis: 100%; }
+    .hero__copy { max-width: none; }
+  }
+</style>

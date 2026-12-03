@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  label: string;
+  ratio?: string;
+  size?: 'lg' | 'md';
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  before,
+  after,
+  label,
+  ratio = '2 / 1',
+  size = 'md',
+  eager = false,
+  sizes = '(min-width: 1320px) 640px, 100vw',
+} = Astro.props;
+
+const loading = eager ? 'eager' : 'lazy';
+const widths = [480, 800, 1200, 1400].filter((w) => w <= after.width);
+---
+
+<div class:list={['ba', `ba--${size}`]} style={`--ratio: ${ratio}`} data-ba>
+  <Image src={after} alt={`${label} después de la limpieza`} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : 'auto'} class="ba__img" />
+  <Image src={before} alt={`${label} antes de la limpieza`} widths={widths} sizes={sizes} loading={loading} class="ba__img ba__before" />
+  <div class="ba__line" aria-hidden="true"></div>
+  <div class="ba__knob" aria-hidden="true"><Icon name="swap" size={size === 'lg' ? 26 : 20} /></div>
+  <span class="ba__tag ba__tag--before" aria-hidden="true">ANTES</span>
+  <span class="ba__tag ba__tag--after" aria-hidden="true">DESPUÉS</span>
+  <input class="ba__range" type="range" min="0" max="100" value="50" aria-label={`Desliza para comparar el antes y el después: ${label}`} />
+</div>
+
+<style>
+  .ba {
+    --pos: 50%;
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #d9dedb;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .ba :global(.ba__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ba :global(.ba__before) {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  .ba__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--white);
+    pointer-events: none;
+  }
+
+  .ba__knob {
+    --k: 44px;
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    width: var(--k);
+    height: var(--k);
+    margin: calc(var(--k) / -2) 0 0 calc(var(--k) / -2);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    box-shadow: 0 2px 10px rgba(13, 27, 42, 0.25);
+  }
+
+  .ba--lg .ba__knob { --k: 56px; }
+
+  .ba__tag {
+    position: absolute;
+    bottom: 12px;
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  .ba--lg .ba__tag {
+    top: 16px;
+    bottom: auto;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .ba__tag--before { left: 12px; background: var(--ink); color: var(--white); }
+  .ba__tag--after { right: 12px; background: var(--accent); color: var(--ink); font-weight: 500; }
+  .ba--lg .ba__tag--before { left: 16px; }
+  .ba--lg .ba__tag--after { right: 16px; }
+
+  /* El range ocupa toda la foto: se puede arrastrar desde cualquier punto y usar con teclado */
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  .ba__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 56px;
+    height: 2000px;
+  }
+
+  .ba__range::-moz-range-thumb {
+    width: 56px;
+    height: 2000px;
+    border: 0;
+  }
+
+  .ba:has(.ba__range:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ba]')) {
+    const range = el.querySelector<HTMLInputElement>('.ba__range');
+    if (!range) continue;
+    const update = () => el.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', update);
+    update();
+  }
+</script>

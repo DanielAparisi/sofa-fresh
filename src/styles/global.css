@@ -1,0 +1,164 @@
+:root {
+  /* Paleta sacada del logo: azul royal, marino y celeste de los destellos */
+  --paper: #f5f9ff;
+  --white: #ffffff;
+  --ink: #0a2463;
+  --ink-2: #163a8a;
+  --blue: #1252cc;
+  --blue-2: #0e43a8;
+  /* Azules claros para fondos: el azul predomina sin pesar */
+  --sky: #e1eeff;
+  --sky-2: #c9e0ff;
+  --wa: #0e7f40;
+  --wa-2: #0b6a35;
+  --muted: #3f5378;
+  --on-ink: #d3e2ff;
+  --on-ink-muted: #a9c3f0;
+  --accent: #8ccbff;
+  --line: rgba(10, 36, 99, 0.2);
+  --line-soft: rgba(10, 36, 99, 0.12);
+  --line-on-ink: rgba(255, 255, 255, 0.3);
+
+  --font: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --max: 1320px;
+  --gutter: 24px;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--ink); }
+a:hover { color: var(--ink-2); }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Titulares condensados */
+.display {
+  margin: 0;
+  font-weight: 850;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+.h2 {
+  font-size: clamp(40px, 5.5vw, 80px);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  margin-bottom: 48px;
+}
+
+.section-head p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 420px;
+}
+
+.mark {
+  background: var(--accent);
+  padding: 0 0.12em;
+}
+
+/* Botones */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn--dark {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.btn--dark:hover { color: var(--white); background: var(--blue-2); }
+
+/* Verde WhatsApp, oscurecido para que el texto blanco se lea bien (5:1) */
+.btn--wa {
+  background: var(--wa);
+  color: var(--white);
+}
+
+.btn--wa:hover { color: var(--white); background: var(--wa-2); }
+
+.btn--outline {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline:hover { background: var(--white); }
+
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

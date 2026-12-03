@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import { site, maps } from '../data/site';
+---
+
+<section id="donde" class="location">
+  <div class="container location__inner">
+    <div class="section-head">
+      <h2 class="display h2">Dónde estamos</h2>
+      <p>Estamos en Albacete y vamos a tu casa en toda la provincia. No hace falta que muevas nada.</p>
+    </div>
+
+    <div class="location__body">
+      <div class="info">
+        <div class="info__block">
+          <span class="label">Dirección</span>
+          <address class="info__big">{site.street}<br />{site.city}</address>
+        </div>
+        <div class="info__block">
+          <span class="label">Zona de servicio</span>
+          <span>Albacete capital y provincia, a domicilio</span>
+        </div>
+        <div class="info__block">
+          <span class="label">Horario</span>
+          <span>Lunes a sábado · 7:00 – 19:00</span>
+        </div>
+
+        <div class="info__ctas">
+          <a class="btn btn--outline" href={maps.directions} rel="noopener">
+            <span>Cómo llegar</span>
+            <Icon name="arrow" size={22} />
+          </a>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe
+          src={maps.embed}
+          title={`Mapa de Google con la ubicación de ${site.name}: ${site.street}, ${site.city}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    background: var(--white);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .location__inner { padding-block: 112px; }
+
+  .location__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .info {
+    flex: 1 1 320px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .info__block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .label {
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .info__big {
+    font-style: normal;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.05;
+    font-weight: 800;
+    font-stretch: 72%;
+    text-transform: uppercase;
+  }
+
+  .info__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .map {
+    flex: 999 1 480px;
+    min-width: 0;
+    min-height: 440px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    background: var(--sky);
+  }
+
+  .map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    border: 0;
+  }
+
+  @media (max-width: 700px) {
+    .location__inner { padding-block: 72px; }
+    .info { max-width: none; }
+    .map, .map iframe { min-height: 320px; }
+  }
+</style>
