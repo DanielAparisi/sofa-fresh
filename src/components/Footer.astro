@@ -1,28 +1,46 @@
 ---
 import Icon from './Icon.astro';
 import WhatsApp from './WhatsApp.astro';
-import { site, wa, tel } from '../data/site';
+import { site, wa, tel, steps } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__cols">
+  <div class="container">
+    <!-- Llamada final a la acción -->
+    <div class="cta" data-reveal>
+      <div class="cta__txt">
+        <h2 class="serif cta__title">{steps[0].title}</h2>
+        <p>Nos mandas una foto por WhatsApp y te decimos el precio al momento, sin compromiso.</p>
+      </div>
+      <div class="cta__btns">
+        <a class="btn btn--light" href={wa('Hola, quiero presupuesto')}>
+          <WhatsApp width={22} height={22} class="cta__wa" />
+          <span>WhatsApp</span>
+        </a>
+        <a class="btn btn--ghost" href={tel}>
+          <Icon name="phone" />
+          <span>{site.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cols">
       <div class="col">
         <span class="label">Llámanos</span>
-        <a href={tel} class="col__big">{site.phoneDisplay}</a>
+        <a href={tel} class="big">{site.phoneDisplay}</a>
         <a href={wa()}>WhatsApp</a>
         <a href={site.tiktok} rel="noopener">TikTok {site.tiktokHandle}</a>
       </div>
       <div class="col">
         <span class="label">Horario</span>
-        <span class="col__big">7:00 – 19:00</span>
+        <span class="big">7:00 – 19:00</span>
         <span>Lunes a sábado</span>
       </div>
       <div class="col">
         <span class="label">Dónde</span>
-        <span class="col__big">Albacete</span>
+        <span class="big">Albacete</span>
         <a href="#donde">{site.street}</a>
         <span>Capital y provincia, a domicilio</span>
       </div>
@@ -35,7 +53,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="footer__bottom">
+    <div class="bottom">
       <span>© {year} {site.legalName}</span>
       <span>Limpieza de tapicería a domicilio · Albacete</span>
     </div>
@@ -49,23 +67,41 @@ const year = new Date().getFullYear();
 </nav>
 
 <style>
-  /* Pie */
   .footer {
+    display: flow-root;
+    margin-top: 64px;
+    padding: 0 0 32px;
     background: var(--ink);
     color: var(--on-ink);
+    border-radius: var(--radius-section) var(--radius-section) 0 0;
+  }
+
+  .cta {
+    position: relative;
+    margin: -64px 0 72px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 40px;
+    padding: 48px 56px;
+    border-radius: var(--radius);
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ink) 60%, transparent);
     overflow: hidden;
   }
 
-  .footer__inner {
-    padding-block: 72px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
-  }
+  .cta__txt { position: relative; max-width: 560px; }
+  .cta__title { font-size: clamp(36px, 4.4vw, 58px); }
+  .cta__txt p { margin: 10px 0 0; color: var(--on-ink); font-size: 18px; }
 
-  .footer__cols {
+  .cta__btns { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta :global(.cta__wa) { color: var(--wa); }
+
+  .cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
     gap: 40px 32px;
   }
 
@@ -77,13 +113,12 @@ const year = new Date().getFullYear();
   }
 
   .label {
-    font-weight: 800;
-    font-stretch: 75%;
-    font-size: 15px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 10px;
   }
 
   .col a,
@@ -93,45 +128,46 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
 
-  .col a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
-  .col .col__big {
-    font-size: 30px;
-    line-height: 1.1;
-    font-weight: 800;
-    font-stretch: 72%;
-    text-transform: uppercase;
-    color: var(--white);
+  .col .big {
     margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--white);
   }
 
-  .footer__bottom {
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  .bottom {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-on-ink);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--on-ink-muted);
   }
 
   .mobilebar { display: none; }
 
   @media (max-width: 700px) {
-    .footer__inner { padding-top: 64px; gap: 48px; }
+    .footer {  padding-bottom: 112px; }
+    .cta { padding: 32px 26px; margin: -48px 0 56px; }
+    .cta__btns, .cta__btns :global(.btn) { width: 100%; }
 
     .mobilebar {
       position: fixed;
-      inset: auto 0 0 0;
+      inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;
       z-index: 50;
       display: grid;
       grid-template-columns: 1fr 1.4fr;
-      gap: 8px;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: var(--paper);
-      border-top: 1px solid var(--line);
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--white) 95%, transparent);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--ink) 50%, transparent);
     }
 
     .mobilebar a {
@@ -139,18 +175,19 @@ const year = new Date().getFullYear();
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 52px;
+      min-height: 50px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 16px;
       text-decoration: none;
     }
 
-    .mobilebar__tel { border: 1.5px solid var(--ink); background: var(--white); }
+    .mobilebar__tel { color: var(--ink); background: var(--sky); }
     .mobilebar__wa { background: var(--wa); color: var(--white); }
-    .mobilebar__wa:hover { color: var(--white); background: var(--wa-2); }
+    .mobilebar__wa:active { background: var(--wa-2); }
+  }
 
-    /* Hueco para que la barra fija no tape el pie */
-    .footer__inner { padding-bottom: 104px; }
+  @media (hover: hover) {
+    .col a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
   }
 </style>

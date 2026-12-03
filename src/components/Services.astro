@@ -1,126 +1,185 @@
 ---
+import Icon from './Icon.astro';
 import { services, strip } from '../data/site';
 ---
 
-<div class="strip">
-  <p class="container strip__inner">
+<!-- Cinta en movimiento con lo que limpiamos -->
+<div class="marquee" data-marquee>
+  <p class="sr-only">{strip.join(', ')}</p>
+  <div class="marquee__track" aria-hidden="true">
     {
-      strip.map((s, i) => (
-        <>
-          <span>{s}</span>
-          {i < strip.length - 1 && <span class="strip__sep" aria-hidden="true">/</span>}
-        </>
+      [0, 1].map(() => (
+        <div class="marquee__group">
+          {strip.map((s) => (
+            <>
+              <span>{s}</span>
+              <Icon name="sparkle" size={12} class="marquee__star" />
+            </>
+          ))}
+        </div>
       ))
     }
-  </p>
+  </div>
 </div>
 
-<section id="servicios" class="container services">
-  <div class="section-head">
-    <h2 class="display h2">Qué limpiamos</h2>
-    <p>Cada tejido lleva su tratamiento. Antes de empezar revisamos el material para no dañar la fibra.</p>
+<section id="servicios" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="eyebrow">Servicios</span>
+      <h2 class="serif h2">Qué limpiamos</h2>
+      <p>Cada tejido lleva su tratamiento. Antes de empezar revisamos el material para no dañar la fibra.</p>
+    </div>
+
+    <ul class="bento">
+      {
+        services.map((s, i) => (
+          <li class:list={['card', { 'card--main': i === 0 }]} data-reveal style={`--reveal-i: ${i}`}>
+            <h3 class="serif card__title">{s.title}</h3>
+            <p class="card__text">{s.text}</p>
+            <ul class="tags">
+              {s.tags.split(' · ').map((t) => <li>{t}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+      <li class="card card--extra" data-reveal>
+        <p class="extra">
+          <span class="extra__q">¿Tienes otra cosa?</span>
+          <span class="serif extra__a">Si tiene tapicería, la limpiamos.</span>
+        </p>
+        <Icon name="sparkle" size={48} class="extra__star" />
+      </li>
+    </ul>
   </div>
-
-  <ol class="list">
-    {
-      services.map((s, i) => (
-        <li>
-          <div class="row">
-            <span class="row__n mono">{String(i + 1).padStart(2, '0')}</span>
-            <span class="row__title display">{s.title}</span>
-            <span class="row__body">
-              <span>{s.text}</span>
-              <span class="mono">{s.tags}</span>
-            </span>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-
-  <p class="extra">
-    ¿Tienes otra cosa? <span class="mark">Si tiene tapicería, la limpiamos.</span>
-  </p>
 </section>
 
 <style>
-  .strip {
-    background: var(--sky-2);
-    color: var(--ink);
+  .marquee {
+    overflow: hidden;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .strip__inner {
-    margin: 0 auto;
-    padding-block: 22px;
+  .marquee__track {
     display: flex;
-    flex-wrap: wrap;
+    width: max-content;
+    animation: slide 60s linear infinite;
+  }
+
+  .marquee__group {
+    display: flex;
     align-items: center;
-    gap: 4px 24px;
-    font-size: clamp(22px, 2.6vw, 34px);
-    font-weight: 800;
-    font-stretch: 70%;
-    text-transform: uppercase;
+    gap: 28px;
+    padding-right: 28px;
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
   }
 
-  .strip__sep { color: var(--blue); }
+  .marquee :global(.marquee__star) { color: var(--blue); opacity: 0.5; flex-shrink: 0; }
 
-  .services {
-    padding-top: 112px;
-    padding-bottom: 96px;
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+
+  @keyframes slide {
+    to { transform: translateX(-50%); }
   }
 
-  .list {
+  .bento {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 
-  .list li { border-bottom: 1px solid var(--line); }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 12px 40px;
-    padding: 32px 0;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  .row__n { flex: 0 0 48px; font-size: 14px; }
-
-  .row__title {
-    flex: 1 1 300px;
-    font-size: clamp(30px, 3.4vw, 46px);
-    line-height: 1;
-    font-weight: 800;
-    font-stretch: 72%;
-  }
-
-  .row__body {
-    flex: 2 1 360px;
+  .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 17px;
-    line-height: 1.5;
+    gap: 12px;
+    padding: 32px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: transform var(--dur-base) var(--ease-out);
   }
+
+
+  .card__title { font-size: 30px; }
+
+  .card__text { margin: 0; color: var(--muted); }
+
+  .tags {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tags li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  /* Tarjeta principal: sofás, en azul y a doble altura */
+  .card--main {
+    grid-row: span 2;
+    background: var(--blue);
+    color: var(--white);
+    padding: 40px;
+    overflow: hidden;
+  }
+
+  .card--main .card__title { font-size: clamp(38px, 4vw, 52px); }
+  .card--main .card__text { color: var(--on-ink); font-size: 19px; }
+  .card--main .tags li { background: var(--glass-on-ink-2); box-shadow: none; color: var(--white); }
+
+  .card--extra {
+    grid-column: span 3;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--sky-2);
+    box-shadow: none;
+  }
+
 
   .extra {
-    margin: 40px 0 0;
-    font-size: clamp(22px, 2.2vw, 28px);
-    line-height: 1.3;
-    font-weight: 500;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .extra .mark {
-    font-weight: 700;
-    padding: 0 6px;
+  .extra__q { font-weight: 700; color: var(--blue); }
+  .extra__a { font-size: clamp(28px, 3.2vw, 42px); }
+
+  .card--extra :global(.extra__star) { color: var(--blue); flex-shrink: 0; }
+
+  @media (max-width: 960px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card--main { grid-row: auto; grid-column: span 2; }
+    .card--extra { grid-column: span 2; }
   }
 
-  @media (max-width: 700px) {
-    .services { padding-top: 72px; padding-bottom: 64px; }
-    .row { padding: 24px 0; }
+  @media (max-width: 640px) {
+    .bento { grid-template-columns: 1fr; }
+    .card--main, .card--extra { grid-column: auto; }
+    .card, .card--main { padding: 26px; }
+    .card--extra :global(.extra__star) { display: none; }
+  }
+
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-4px); }
+    .card--extra:hover { transform: none; }
   }
 </style>

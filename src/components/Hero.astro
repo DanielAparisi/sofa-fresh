@@ -15,195 +15,226 @@ const facts = [
 ---
 
 <section class="hero" id="inicio">
-<div class="container hero__in">
-  <div class="hero__meta mono">
-    <span>Limpieza de tapicería a domicilio — {site.area}</span>
-    <span>{site.hours}</span>
-  </div>
+  <div class="glow" aria-hidden="true"></div>
 
-  <h1 class="display hero__title">
-    Tu sofá,<br />como el <span class="mark">primer día.</span>
-  </h1>
-
-  <div class="hero__body">
+  <div class="container hero__in">
     <div class="hero__copy">
-      <div class="hero__text">
-        <p class="lead">
-          Limpiamos sofás, colchones, alfombras y tapicerías <strong>en tu casa</strong>. Quitamos manchas, suciedad
-          incrustada y olores con máquina profesional de inyección‑extracción.
-        </p>
-        <p class="sub">
-          Buen trabajo a precio justo. Nos mandas una foto por WhatsApp y te decimos el precio al momento, sin compromiso.
-        </p>
-      </div>
+      <p class="chip">
+        <Icon name="pin" size={15} />
+        Limpieza de tapicería a domicilio — {site.area}
+      </p>
 
-      <div class="hero__ctas">
+      <h1 class="serif hero__title">
+        {['Tu', 'sofá,', 'como', 'el'].map((w, i) => <><span class="rise" style={`--i: ${i}`}>{w}</span>{' '}</>)}
+        <em>{['primer', 'día.'].map((w, i) => <><span class="rise" style={`--i: ${i + 4}`}>{w}</span>{i === 0 && ' '}</>)}</em>
+      </h1>
+
+      <p class="lead">
+        Limpiamos sofás, colchones, alfombras y tapicerías <strong>en tu casa</strong>. Quitamos manchas, suciedad
+        incrustada y olores con máquina profesional de inyección‑extracción.
+      </p>
+      <p class="sub">
+        Buen trabajo a precio justo. Nos mandas una foto por WhatsApp y te decimos el precio al momento, sin compromiso.
+      </p>
+
+      <div class="ctas">
         <a class="btn btn--wa" href={wa('Hola, quiero presupuesto para limpiar mi sofá')}>
-          <span>Pedir precio por WhatsApp</span>
           <WhatsApp width={22} height={22} />
+          <span>Pedir precio por WhatsApp</span>
         </a>
-        <a class="btn btn--outline" href={tel}>
-          <span>Llamar al {site.phoneDisplay}</span>
+        <a class="btn btn--ghost" href={tel}>
           <Icon name="phone" />
+          <span>Llamar al {site.phoneDisplay}</span>
         </a>
       </div>
 
-      <dl class="facts">
-        {
-          facts.map((f) => (
-            <div>
-              <dt class="mono">{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <p class="hours"><Icon name="clock" size={16} /> {site.hours}</p>
     </div>
 
     <figure class="hero__media">
-      <BeforeAfter
-        before={cremaAntes}
-        after={cremaDespues}
-        label="Sofá de piel crema"
-        ratio="4 / 3"
-        size="lg"
-        eager
-        sizes="(min-width: 1320px) 760px, (min-width: 900px) 58vw, 100vw"
-      />
-      <figcaption class="mono">
+      <div class="frame">
+        <BeforeAfter
+          before={cremaAntes}
+          after={cremaDespues}
+          label="Sofá de piel crema"
+          ratio="4 / 4.4"
+          eager
+          sizes="(min-width: 1240px) 560px, (min-width: 960px) 46vw, 100vw"
+        />
+      </div>
+      <figcaption>
         <span>Sofá de piel crema · trabajo real en Albacete</span>
-        <span>← Arrastra para comparar →</span>
+        <span class="drag">← Arrastra para comparar →</span>
       </figcaption>
     </figure>
   </div>
-</div>
+
+  <div class="container">
+    <dl class="facts">
+      {
+        facts.map((f) => (
+          <div class="fact">
+            <dt>{f.k}</dt>
+            <dd>{f.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </section>
 
 <style>
   .hero {
-    background: var(--sky);
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 0 0 var(--radius-section) var(--radius-section);
+    padding: 140px 0 40px;
+  }
+
+  .glow {
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--blue) 45%, transparent), transparent 70%);
+    pointer-events: none;
   }
 
   .hero__in {
-    padding-top: 56px;
-    padding-bottom: 72px;
-  }
-
-  .hero__title .mark {
-    background: none;
-    padding: 0;
-    color: var(--blue);
-  }
-
-  .hero__meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 16px;
-    margin-bottom: 28px;
-  }
-
-  .hero__title {
-    font-size: clamp(56px, 10.5vw, 164px);
-    line-height: 0.86;
-    font-stretch: 68%;
-    letter-spacing: -0.02em;
-  }
-
-  .hero__title .mark {
-    display: inline-block;
-    margin-left: 0.18em;
-  }
-
-  .hero__body {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px 56px;
-    margin-top: 48px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 64px;
+    align-items: center;
   }
 
   .hero__copy {
-    flex: 1 1 340px;
-    max-width: 440px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 32px;
+    align-items: flex-start;
   }
 
-  .hero__text {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 28px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
   }
+
+  .hero__title {
+    font-size: clamp(52px, 7.4vw, 104px);
+    line-height: 0.98;
+    color: var(--white);
+  }
+
+  .hero__title em { color: var(--accent); }
+
+
 
   .lead {
-    margin: 0;
-    font-size: 21px;
-    line-height: 1.45;
+    margin: 32px 0 0;
+    max-width: 540px;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--on-ink);
   }
 
-  .lead strong { font-weight: 650; }
+  .lead strong { color: var(--white); font-weight: 700; }
 
   .sub {
-    margin: 0;
+    margin: 14px 0 0;
+    max-width: 540px;
     font-size: 17px;
-    line-height: 1.5;
-    color: var(--muted);
+    color: var(--on-ink-muted);
   }
 
-  .hero__ctas {
+  .ctas {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 12px;
+    margin-top: 36px;
   }
 
-  .facts {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
-  }
-
-  .facts div {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .facts div:nth-child(even) {
-    padding-left: 16px;
-    border-left: 1px solid var(--line);
-  }
-
-  .facts dt { font-size: 12px; }
-
-  .facts dd {
-    margin: 4px 0 0;
-    font-size: 18px;
-    font-weight: 650;
+  .hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: var(--on-ink-muted);
   }
 
   .hero__media {
-    flex: 999 1 520px;
-    min-width: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
+
+  .frame { position: relative; }
+
 
   .hero__media figcaption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 8px 16px;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: var(--on-ink-muted);
   }
 
-  @media (max-width: 900px) {
-    .hero__in { padding-top: 32px; }
-    .hero__body { margin-top: 32px; }
-    /* En móvil la foto va antes que el texto */
-    .hero__media { order: -1; flex-basis: 100%; }
-    .hero__copy { max-width: none; }
+  .drag { color: var(--accent); font-weight: 600; }
+
+  .facts {
+    position: relative;
+    margin: 72px 0 0;
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-on-ink);
+  }
+
+  .fact { padding: 0 24px; border-left: 1px solid var(--line-on-ink); }
+  .fact:first-child { padding-left: 0; border-left: 0; }
+
+  .fact dt {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .fact dd {
+    margin: 4px 0 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 960px) {
+    .hero { padding-top: 120px;  }
+    .hero__in { grid-template-columns: 1fr; gap: 48px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; margin-top: 56px; }
+    .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+
+  @media (max-width: 560px) {
+    .hero { padding-top: 108px; }
+    .ctas, .ctas :global(.btn) { width: 100%; }
+    .fact { padding: 0 14px; }
+    .fact dd { font-size: 21px; }
   }
 </style>

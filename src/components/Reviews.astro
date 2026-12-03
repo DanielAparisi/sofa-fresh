@@ -2,156 +2,186 @@
 import Icon from './Icon.astro';
 import { reviews } from '../data/site';
 
-// Colores de avatar al estilo de Google: un color por inicial
-const avatarColors = ['#1a73e8', '#e8710a', '#188038', '#9334e6', '#d93025', '#129eaf'];
-const colorFor = (name: string) => avatarColors[name.charCodeAt(0) % avatarColors.length];
+const [featured, ...rest] = reviews;
 ---
 
-<section id="opiniones" class="container reviews">
-  <div class="section-head">
-    <h2 class="display h2">Lo que dicen<br />los clientes</h2>
+<section id="opiniones" class="section reviews">
+  <div class="container">
+    <div class="top" data-reveal>
+      <div class="top__title">
+        <span class="eyebrow eyebrow--ink">Opiniones</span>
+        <h2 class="serif h2">Lo que dicen los clientes</h2>
+      </div>
 
-    <div class="summary">
-      <span class="summary__n">5,0</span>
-      <span class="summary__meta">
-        <span class="stars" role="img" aria-label="5 de 5 estrellas">
-          {Array.from({ length: 5 }, () => <Icon name="star" size={20} />)}
+      <div class="summary">
+        <span class="summary__n serif">5,0</span>
+        <span class="summary__meta">
+          <span class="stars" role="img" aria-label="5 de 5 estrellas">
+            {Array.from({ length: 5 }, () => <Icon name="star" size={20} />)}
+          </span>
+          <span class="summary__count">{reviews.length} reseñas en Google</span>
         </span>
-        <span class="summary__count">{reviews.length} reseñas en Google</span>
-      </span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <figure class="review review--big" data-reveal>
+        <Icon name="quote" size={56} class="review__q" />
+        <blockquote class="serif">{featured.text}</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">{featured.name.charAt(0)}</span>
+          <span class="who">
+            <span class="who__name">{featured.name}</span>
+            <span class="who__src">Reseña de Google</span>
+          </span>
+          <span class="stars stars--sm" role="img" aria-label="5 de 5 estrellas">
+            {Array.from({ length: 5 }, () => <Icon name="star" size={15} />)}
+          </span>
+        </figcaption>
+      </figure>
+
+      {
+        rest.map((r, i) => (
+          <figure class="review" data-reveal style={`--reveal-i: ${i + 1}`}>
+            <span class="stars stars--sm" role="img" aria-label="5 de 5 estrellas">
+              {Array.from({ length: 5 }, () => <Icon name="star" size={15} />)}
+            </span>
+            <blockquote>{r.text}</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">{r.name.charAt(0)}</span>
+              <span class="who">
+                <span class="who__name">{r.name}</span>
+                <span class="who__src">Reseña de Google</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
     </div>
   </div>
-
-  <ul class="list">
-    {
-      reviews.map((r) => (
-        <li class="review">
-          <div class="review__head">
-            <span class="avatar" style={`background: ${colorFor(r.name)}`} aria-hidden="true">
-              {r.name.charAt(0)}
-            </span>
-            <span class="review__who">
-              <span class="review__name">{r.name}</span>
-              <span class="review__src">Reseña de Google</span>
-            </span>
-          </div>
-          <span class="stars stars--sm" role="img" aria-label="5 de 5 estrellas">
-            {Array.from({ length: 5 }, () => <Icon name="star" size={16} />)}
-          </span>
-          <p class="review__text">{r.text}</p>
-        </li>
-      ))
-    }
-  </ul>
 </section>
 
 <style>
-  .reviews { padding-block: 112px; }
+  .reviews {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--radius-section);
+    margin-inline: 12px;
+  }
 
-  .section-head { margin-bottom: 48px; }
+  .eyebrow--ink { color: var(--accent); }
 
-  /* Resumen tipo ficha de Google Maps */
+  .reviews .h2 em { color: var(--accent); }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+
+  .top__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 640px;
+  }
+
   .summary {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 16px 20px;
-    background: var(--white);
-    border: 1px solid #dadce0;
-    border-radius: 12px;
+    gap: 18px;
+    padding: 18px 26px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-on-ink);
+    box-shadow: inset 0 0 0 1px var(--line-on-ink);
   }
 
-  .summary__n {
-    font-size: 48px;
-    line-height: 1;
-    font-weight: 500;
-    color: #202124;
-  }
+  .summary__n { font-size: 60px; line-height: 1; }
 
-  .summary__meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .summary__meta { display: flex; flex-direction: column; gap: 4px; }
+  .summary__count { font-size: 14px; color: var(--on-ink-muted); }
 
-  .summary__count {
-    font-size: 14px;
-    color: #5f6368;
-  }
+  .stars { display: flex; gap: 2px; color: var(--star); }
 
-  .stars {
-    display: flex;
-    gap: 1px;
-    color: #fbbc04;
-  }
-
-  .list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
-  /* Tarjeta al estilo de reseña de Google Maps */
   .review {
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    background: var(--white);
-    border: 1px solid #dadce0;
-    border-radius: 12px;
-    font-family: Roboto, Arial, system-ui, sans-serif;
-    color: #202124;
+    gap: 16px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--glass-on-ink);
+    box-shadow: inset 0 0 0 1px var(--line-on-ink);
   }
 
-  .review__head {
+  .review blockquote {
+    margin: 0;
+    flex: 1;
+    font-size: 17px;
+    color: var(--on-ink);
+  }
+
+  .review--big {
+    grid-row: span 2;
+    padding: 40px;
+    background: var(--blue);
+    box-shadow: none;
+  }
+
+  .review--big :global(.review__q) { color: var(--accent); }
+
+  .review--big blockquote {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  figcaption {
     display: flex;
     align-items: center;
     gap: 12px;
   }
 
   .avatar {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
-    font-size: 18px;
-    font-weight: 500;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 800;
   }
 
-  .review__who {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
+  .review--big .avatar { background: var(--white); color: var(--blue); }
+
+  .who { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+  .who__name { font-weight: 700; }
+  .who__src { font-size: 13px; color: var(--on-ink-muted); }
+  .review--big .who__src { color: var(--on-ink); }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .review--big { grid-row: auto; grid-column: span 2; }
   }
 
-  .review__name {
-    font-size: 15px;
-    font-weight: 500;
-  }
-
-  .review__src {
-    font-size: 12px;
-    color: #5f6368;
-  }
-
-  .review__text {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  @media (max-width: 700px) {
-    .reviews { padding-block: 72px; }
-    .summary { padding: 12px 16px; }
-    .summary__n { font-size: 40px; }
+  @media (max-width: 640px) {
+    .reviews { margin-inline: 8px; }
+    .grid { grid-template-columns: 1fr; }
+    .review--big { grid-column: auto; padding: 28px; }
+    .summary { padding: 14px 18px; }
+    .summary__n { font-size: 46px; }
   }
 </style>

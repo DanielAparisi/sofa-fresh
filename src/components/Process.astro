@@ -1,92 +1,135 @@
 ---
+import Icon from './Icon.astro';
 import { steps } from '../data/site';
+
+const proof = [
+  'Máquina profesional de inyección‑extracción',
+  'Productos seguros para niños, mascotas y alérgicos',
+  'Negocio local de Albacete',
+];
 ---
 
-<section id="como" class="process">
-  <div class="container process__inner">
-    <h2 class="display h2">Así de fácil</h2>
+<section id="como" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="serif h2">Así de fácil</h2>
+    </div>
 
     <ol class="steps">
       {
         steps.map((s, i) => (
-          <li>
-            <span class="num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
+          <li class="step" data-reveal style={`--reveal-i: ${i}`}>
+            <span class="step__num" aria-hidden="true">{i + 1}</span>
+            <h3 class="serif step__title">{s.title}</h3>
             <p>{s.text}</p>
           </li>
         ))
       }
     </ol>
 
-    <p class="proof">
-      <span>Máquina profesional de inyección‑extracción</span>
-      <span>Productos seguros para niños, mascotas y alérgicos</span>
-      <span>Negocio local de Albacete</span>
-    </p>
+    <ul class="proof">
+      {
+        proof.map((p, i) => (
+          <li data-reveal style={`--reveal-i: ${i}`}>
+            <span class="proof__ico"><Icon name="check" size={16} /></span>
+            {p}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  .process {
-    background: var(--sky);
-  }
-
-  .process__inner { padding-block: 112px; }
-
   .steps {
     list-style: none;
-    margin: 64px 0 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 48px 40px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    position: relative;
   }
 
-  .steps li {
+  /* Línea discontinua que une los pasos */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    /* del centro del primer círculo al del último */
+    left: 40px;
+    right: calc((100% - 48px) / 3 - 40px);
+    border-top: 2px dashed var(--accent);
+  }
+
+  .step {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+    align-items: flex-start;
+    gap: 12px;
   }
 
-  .num {
-    font-size: 96px;
-    line-height: 0.8;
-    font-weight: 850;
-    font-stretch: 62%;
-    color: var(--blue);
+  .step__num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-style: italic;
+    box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--sky-2);
   }
 
-  .steps h3 {
+  .step__title { font-size: 30px; }
+
+  .step p {
     margin: 0;
-    font-size: 28px;
-    font-weight: 750;
-    font-stretch: 78%;
-    text-transform: uppercase;
-  }
-
-  .steps p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.5;
+    max-width: 320px;
     color: var(--muted);
   }
 
   .proof {
-    margin: 72px 0 0;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
+    list-style: none;
+    margin: 64px 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 32px;
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--muted);
+    gap: 10px;
   }
 
-  @media (max-width: 700px) {
-    .process__inner { padding-block: 72px; }
-    .steps { margin-top: 40px; }
+  .proof li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .proof__ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sky);
+    color: var(--blue);
+  }
+
+  @media (max-width: 640px) {
+    .steps { grid-template-columns: 1fr; gap: 48px; }
+    .steps::before { display: none; }
+    .proof { margin-top: 56px; }
   }
 </style>

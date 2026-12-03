@@ -3,36 +3,15 @@ import Icon from './Icon.astro';
 import { site, maps } from '../data/site';
 ---
 
-<section id="donde" class="location">
-  <div class="container location__inner">
-    <div class="section-head">
-      <h2 class="display h2">Dónde estamos</h2>
+<section id="donde" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="eyebrow">Ubicación</span>
+      <h2 class="serif h2">Dónde estamos</h2>
       <p>Estamos en Albacete y vamos a tu casa en toda la provincia. No hace falta que muevas nada.</p>
     </div>
 
-    <div class="location__body">
-      <div class="info">
-        <div class="info__block">
-          <span class="label">Dirección</span>
-          <address class="info__big">{site.street}<br />{site.city}</address>
-        </div>
-        <div class="info__block">
-          <span class="label">Zona de servicio</span>
-          <span>Albacete capital y provincia, a domicilio</span>
-        </div>
-        <div class="info__block">
-          <span class="label">Horario</span>
-          <span>Lunes a sábado · 7:00 – 19:00</span>
-        </div>
-
-        <div class="info__ctas">
-          <a class="btn btn--outline" href={maps.directions} rel="noopener">
-            <span>Cómo llegar</span>
-            <Icon name="arrow" size={22} />
-          </a>
-        </div>
-      </div>
-
+    <div class="stage" data-reveal="zoom">
       <div class="map">
         <iframe
           src={maps.embed}
@@ -42,89 +21,119 @@ import { site, maps } from '../data/site';
           allowfullscreen
         ></iframe>
       </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="ico"><Icon name="pin" /></span>
+          <div>
+            <span class="label">Dirección</span>
+            <address class="serif big">{site.street}<br />{site.city}</address>
+          </div>
+        </div>
+        <div class="row">
+          <span class="ico"><Icon name="sparkle" /></span>
+          <div>
+            <span class="label">Zona de servicio</span>
+            <span>Albacete capital y provincia, a domicilio</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="ico"><Icon name="clock" /></span>
+          <div>
+            <span class="label">Horario</span>
+            <span>Lunes a sábado · 7:00 – 19:00</span>
+          </div>
+        </div>
+
+        <a class="btn btn--light go" href={maps.directions} rel="noopener">
+          <span>Cómo llegar</span>
+          <Icon name="arrow" size={20} />
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .location {
-    background: var(--white);
-    border-top: 1px solid var(--line-soft);
-  }
 
-  .location__inner { padding-block: 112px; }
-
-  .location__body {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
-    align-items: stretch;
-  }
-
-  .info {
-    flex: 1 1 320px;
-    max-width: 440px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .info__block {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-    font-size: 17px;
-    line-height: 1.5;
-  }
-
-  .label {
-    font-weight: 800;
-    font-stretch: 75%;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue);
-  }
-
-  .info__big {
-    font-style: normal;
-    font-size: clamp(28px, 3vw, 38px);
-    line-height: 1.05;
-    font-weight: 800;
-    font-stretch: 72%;
-    text-transform: uppercase;
-  }
-
-  .info__ctas {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: auto;
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .map {
-    flex: 999 1 480px;
-    min-width: 0;
-    min-height: 440px;
+    height: 560px;
     border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--line-soft);
     background: var(--sky);
+    box-shadow: var(--shadow);
   }
 
   .map iframe {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 440px;
     border: 0;
   }
 
-  @media (max-width: 700px) {
-    .location__inner { padding-block: 72px; }
-    .info { max-width: none; }
-    .map, .map iframe { min-height: 320px; }
+  /* Ficha flotando sobre el mapa */
+  .card {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    bottom: 32px;
+    width: min(400px, 40%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 32px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-float);
+  }
+
+  .row { display: flex; gap: 16px; }
+
+  .row > div { display: flex; flex-direction: column; gap: 2px; }
+
+  .ico {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--sky);
+    color: var(--blue);
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .big {
+    font-style: normal;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .go { margin-top: auto; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .map { height: 360px; }
+    .card {
+      position: relative;
+      inset: auto;
+      width: auto;
+      margin: -48px 12px 0;
+      padding: 26px;
+    }
+    .go { margin-top: 8px; }
   }
 </style>

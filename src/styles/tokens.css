@@ -1,0 +1,50 @@
+/* Tokens de diseño de Sofá Fresh — ver .claude/skills/ui-ux-design */
+:root {
+  /* Paleta sacada del logo: azul royal, marino y celeste de los destellos */
+  --paper: #f5f9ff;
+  --white: #ffffff;
+  --ink: #0a2463;
+  --ink-2: #163a8a;
+  --blue: #1252cc;
+  --blue-2: #0e43a8;
+  --sky: #e1eeff;
+  --sky-2: #c9e0ff;
+  --wa: #0e7f40;
+  --wa-2: #0b6a35;
+  --muted: #3f5378;
+  --on-ink: #d3e2ff;
+  --on-ink-muted: #a9c3f0;
+  --accent: #8ccbff;
+  --star: #f5b301;
+  --line: rgb(10 36 99 / 0.14);
+  --line-on-ink: rgb(255 255 255 / 0.16);
+  --glass-on-ink: rgb(255 255 255 / 0.06);
+  --glass-on-ink-2: rgb(255 255 255 / 0.12);
+
+  /* Tipografía: --font-display y --font-body los define <Font /> (astro.config.mjs) */
+
+  /* Layout */
+  --max: 1240px;
+  --gutter: 20px;
+  --section-y: 120px;
+
+  /* Forma y profundidad */
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-section: 32px;
+  --shadow: 0 1px 2px rgb(10 36 99 / 0.06), 0 12px 32px -12px rgb(10 36 99 / 0.18);
+  --shadow-float: 0 24px 60px -20px rgb(10 36 99 / 0.45);
+
+  /* Movimiento (ver skill animations) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 700ms;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --section-y: 76px;
+    --radius-section: 24px;
+  }
+}

@@ -8,7 +8,6 @@ interface Props {
   after: ImageMetadata;
   label: string;
   ratio?: string;
-  size?: 'lg' | 'md';
   eager?: boolean;
   sizes?: string;
 }
@@ -17,23 +16,22 @@ const {
   before,
   after,
   label,
-  ratio = '2 / 1',
-  size = 'md',
+  ratio = '4 / 3',
   eager = false,
-  sizes = '(min-width: 1320px) 640px, 100vw',
+  sizes = '(min-width: 1240px) 760px, 100vw',
 } = Astro.props;
 
 const loading = eager ? 'eager' : 'lazy';
 const widths = [480, 800, 1200, 1400].filter((w) => w <= after.width);
 ---
 
-<div class:list={['ba', `ba--${size}`]} style={`--ratio: ${ratio}`} data-ba>
+<div class="ba" style={`--ratio: ${ratio}`} data-ba>
   <Image src={after} alt={`${label} después de la limpieza`} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : 'auto'} class="ba__img" />
   <Image src={before} alt={`${label} antes de la limpieza`} widths={widths} sizes={sizes} loading={loading} class="ba__img ba__before" />
   <div class="ba__line" aria-hidden="true"></div>
-  <div class="ba__knob" aria-hidden="true"><Icon name="swap" size={size === 'lg' ? 26 : 20} /></div>
-  <span class="ba__tag ba__tag--before" aria-hidden="true">ANTES</span>
-  <span class="ba__tag ba__tag--after" aria-hidden="true">DESPUÉS</span>
+  <div class="ba__knob" aria-hidden="true"><Icon name="swap" size={22} /></div>
+  <span class="ba__tag ba__tag--before" aria-hidden="true">Antes</span>
+  <span class="ba__tag ba__tag--after" aria-hidden="true">Después</span>
   <input class="ba__range" type="range" min="0" max="100" value="50" aria-label={`Desliza para comparar el antes y el después: ${label}`} />
 </div>
 
@@ -44,9 +42,10 @@ const widths = [480, 800, 1200, 1400].filter((w) => w <= after.width);
     aspect-ratio: var(--ratio);
     overflow: hidden;
     border-radius: var(--radius);
-    background: #d9dedb;
+    background: var(--sky-2);
     user-select: none;
     touch-action: pan-y;
+    isolation: isolate;
   }
 
   .ba :global(.ba__img) {
@@ -66,52 +65,42 @@ const widths = [480, 800, 1200, 1400].filter((w) => w <= after.width);
     top: 0;
     bottom: 0;
     left: var(--pos);
-    width: 2px;
-    margin-left: -1px;
+    width: 3px;
+    margin-left: -1.5px;
     background: var(--white);
     pointer-events: none;
   }
 
   .ba__knob {
-    --k: 44px;
     position: absolute;
     top: 50%;
     left: var(--pos);
-    width: var(--k);
-    height: var(--k);
-    margin: calc(var(--k) / -2) 0 0 calc(var(--k) / -2);
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--ink);
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--blue);
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    box-shadow: 0 2px 10px rgba(13, 27, 42, 0.25);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--white) 35%, transparent), 0 8px 20px color-mix(in srgb, var(--ink) 30%, transparent);
   }
-
-  .ba--lg .ba__knob { --k: 56px; }
 
   .ba__tag {
     position: absolute;
-    bottom: 12px;
-    padding: 4px 8px;
-    font-family: var(--mono);
-    font-size: 11px;
-    pointer-events: none;
-  }
-
-  .ba--lg .ba__tag {
     top: 16px;
-    bottom: auto;
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
   }
 
-  .ba__tag--before { left: 12px; background: var(--ink); color: var(--white); }
-  .ba__tag--after { right: 12px; background: var(--accent); color: var(--ink); font-weight: 500; }
-  .ba--lg .ba__tag--before { left: 16px; }
-  .ba--lg .ba__tag--after { right: 16px; }
+  .ba__tag--before { left: 16px; background: color-mix(in srgb, var(--ink) 75%, transparent); color: var(--white); }
+  .ba__tag--after { right: 16px; background: color-mix(in srgb, var(--white) 90%, transparent); color: var(--blue); }
 
   /* El range ocupa toda la foto: se puede arrastrar desde cualquier punto y usar con teclado */
   .ba__range {
@@ -140,8 +129,8 @@ const widths = [480, 800, 1200, 1400].filter((w) => w <= after.width);
   }
 
   .ba:has(.ba__range:focus-visible) {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
   }
 </style>
 
